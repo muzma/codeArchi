@@ -1,0 +1,379 @@
+Title,Body,Labels,Milestone,Assignees
+"STORY-1.1: Architecture Diagram Parser and Converter","## User Story
+As a developer using mermaid-to-excalidraw, I want to convert Mermaid Architecture diagrams to Excalidraw format, so that I can visualize cloud infrastructure and service relationships in Excalidraw's collaborative canvas.
+
+## Acceptance Criteria
+- [ ] Parser extracts services (nodes), edges (connections), and group containers
+- [ ] Converter transforms to Excalidraw rectangles (services), arrows (edges), frames (groups)
+- [ ] Supports basic Architecture features: service nodes, directional edges, service groups, labels
+- [ ] Handles edge cases: overlapping groups, circular dependencies, missing labels
+- [ ] Unit tests achieve 80%+ coverage
+- [ ] Example Architecture diagram renders correctly in playground
+
+## Integration Verification
+- [ ] IV1: Existing flowchart, sequence, class diagrams produce identical output
+- [ ] IV2: parseMermaidToExcalidraw() correctly detects architecture type
+- [ ] IV3: 50 services render within 2 seconds
+
+## Story Points: 5
+## Epic: Epic 1 - New Diagram Types
+## Priority: Critical
+## Sprint: Sprint 1
+
+## Reference
+- PRD: docs/prd.md (FR1)
+- Architecture: docs/architecture.md
+- Story Card: docs/stories/STORY-1.1-architecture-diagram.md
+- Mermaid Docs: https://mermaid.js.org/syntax/architecture.html","epic-1-diagram-types,story,sprint-1,critical","Sprint 1 - Foundation",""
+"STORY-1.2: GitGraph Diagram Parser and Converter","## User Story
+As a developer documenting Git workflows, I want to convert Mermaid GitGraph diagrams to Excalidraw format, so that I can create visual Git branching strategies and commit history diagrams.
+
+## Acceptance Criteria
+- [ ] Parser extracts commits, branches, merges, cherry-picks from GitGraph syntax
+- [ ] Converter creates circles (commits), lines (branches), curved arrows (merges)
+- [ ] Supports multiple branches, merge commits, commit messages, branch labels
+- [ ] Handles complex scenarios: merge conflicts, detached HEAD, multiple parallel branches
+- [ ] Unit tests cover common Git workflows (feature branch, hotfix, gitflow)
+- [ ] Example GitGraph renders with proper spacing and readability
+
+## Integration Verification
+- [ ] IV1: Existing diagram types remain functional
+- [ ] IV2: GitGraph with 20+ commits render without overlapping
+- [ ] IV3: Commit message text renders at readable font size
+
+## Story Points: 5
+## Epic: Epic 1 - New Diagram Types
+## Priority: High
+## Sprint: Sprint 1
+
+## Reference
+- PRD: docs/prd.md (FR2)
+- Mermaid Docs: https://mermaid.js.org/syntax/gitgraph.html","epic-1-diagram-types,story,sprint-1,high","Sprint 1 - Foundation",""
+"STORY-1.3: Entity Relationship Diagram (ERD) Parser and Converter","## User Story
+As a database designer, I want to convert Mermaid ERD syntax to Excalidraw format, so that I can create and share database schema diagrams collaboratively.
+
+## Acceptance Criteria
+- [ ] Parser extracts entities, attributes, and relationships from ERD syntax
+- [ ] Converter creates rectangles (entities) with text lists (attributes), labeled arrows (relationships)
+- [ ] Supports relationship cardinality: one-to-one (1:1), one-to-many (1:N), many-to-many (M:N)
+- [ ] Displays primary keys, foreign keys, and attribute types clearly
+- [ ] Handles large schemas: 10+ entities with 5+ attributes each
+- [ ] Unit tests cover common database patterns (user-post-comment, e-commerce)
+
+## Integration Verification
+- [ ] IV1: Existing diagram types unaffected
+- [ ] IV2: ERD layouts prevent overlapping entities and crossing lines
+- [ ] IV3: Attribute text remains readable in Excalidraw zoom levels
+
+## Story Points: 5
+## Epic: Epic 1 - New Diagram Types
+## Priority: High
+## Sprint: Sprint 1
+
+## Reference
+- PRD: docs/prd.md (FR3)
+- Mermaid Docs: https://mermaid.js.org/syntax/entityRelationshipDiagram.html","epic-1-diagram-types,story,sprint-1,high","Sprint 1 - Foundation",""
+"STORY-1.4: ZenUML Diagram Parser and Converter","## User Story
+As a software architect documenting system interactions, I want to convert Mermaid ZenUML sequence diagrams to Excalidraw format, so that I can use ZenUML's concise syntax for complex sequence diagrams.
+
+## Acceptance Criteria
+- [ ] Parser extracts participants, messages, control structures (loops, alt/opt blocks)
+- [ ] Converter creates participant boxes, message arrows, frame boxes for control structures
+- [ ] Supports sync/async messages, return messages, activation bars, nested control structures
+- [ ] Differentiates from existing sequence diagram converter
+- [ ] Handles deeply nested loops, multiple participants, long message labels
+- [ ] Unit tests include authentication flows, microservice communication patterns
+
+## Integration Verification
+- [ ] IV1: Existing Mermaid sequence diagram parser continues to work
+- [ ] IV2: ZenUML with 5+ participants and 20+ messages render without overlap
+- [ ] IV3: Control structure frames (alt/loop) are visually distinct
+
+## Story Points: 5
+## Epic: Epic 1 - New Diagram Types
+## Priority: Medium
+## Sprint: Sprint 1
+
+## Reference
+- PRD: docs/prd.md (FR4)
+- Mermaid Docs: https://mermaid.js.org/syntax/zenuml.html","epic-1-diagram-types,story,sprint-1,medium","Sprint 1 - Foundation",""
+"STORY-1.5: Packet Diagram Parser and Converter","## User Story
+As a network engineer or protocol designer, I want to convert Mermaid Packet diagrams to Excalidraw format, so that I can visualize network packet structures and protocol formats.
+
+## Acceptance Criteria
+- [ ] Parser extracts packet bit ranges, labels, and field descriptions
+- [ ] Converter creates grid layout representing packet bits with labeled sections
+- [ ] Supports variable bit widths, multi-byte fields, and descriptive labels
+- [ ] Renders packet diagrams with clear bit numbering (0-31 for 32-bit words)
+- [ ] Handles complex protocols: TCP header, IPv4 header, custom formats
+- [ ] Unit tests cover standard network protocol examples
+
+## Integration Verification
+- [ ] IV1: Existing diagram types remain functional
+- [ ] IV2: Packet diagrams render with monospace font for bit alignment
+- [ ] IV3: Grid layout scales properly for different packet sizes (8-bit, 16-bit, 32-bit)
+
+## Story Points: 5
+## Epic: Epic 1 - New Diagram Types
+## Priority: Medium
+## Sprint: Sprint 1
+
+## Reference
+- PRD: docs/prd.md (FR5)
+- Mermaid Docs: https://mermaid.js.org/syntax/packet.html","epic-1-diagram-types,story,sprint-1,medium","Sprint 1 - Foundation",""
+"STORY-1.6: Diagram Type Detection and Routing Enhancement","## User Story
+As a library maintainer, I want automatic detection of new diagram types in parseMermaid(), so that the correct parser is invoked without manual type specification.
+
+## Acceptance Criteria
+- [ ] Extend parseMermaid() to detect: architecture, gitGraph, erDiagram, zenuml, packet keywords
+- [ ] Route each diagram type to corresponding parser module
+- [ ] Provide clear error messages for unsupported diagram types
+- [ ] Update TypeScript types to include new diagram type literals
+- [ ] Integration test validates all 8 diagram types (3 existing + 5 new) route correctly
+- [ ] Documentation updated with diagram type detection logic
+
+## Integration Verification
+- [ ] IV1: All existing diagram type detection tests pass
+- [ ] IV2: Mixed-case diagram type keywords handled gracefully
+- [ ] IV3: Invalid syntax produces helpful error messages
+
+## Story Points: 3
+## Epic: Epic 1 - New Diagram Types
+## Priority: Critical
+## Sprint: Sprint 1
+
+## Dependencies
+Blocked by: STORY-1.1, STORY-1.2, STORY-1.3, STORY-1.4, STORY-1.5
+
+## Reference
+- PRD: docs/prd.md (FR6)
+- Architecture: docs/architecture.md (Section 5.1.4)","epic-1-diagram-types,story,sprint-1,critical","Sprint 1 - Foundation",""
+"STORY-1.7: Comprehensive Regression Testing and Documentation","## User Story
+As a library consumer, I want confidence that new diagram types don't break existing functionality, so that I can upgrade to v2.0.0 safely.
+
+## Acceptance Criteria
+- [ ] Regression test suite runs all existing flowchart, sequence, class diagram tests
+- [ ] README.md updated with examples for all 5 new diagram types
+- [ ] CHANGELOG.md documents new diagram types as major feature addition
+- [ ] TypeScript type definitions exported for new diagram-specific config options
+- [ ] Playground test cases include at least 2 examples per new diagram type
+- [ ] CI pipeline validates all diagram types on every commit
+
+## Integration Verification
+- [ ] IV1: All existing tests pass without modification (100%)
+- [ ] IV2: Bundle size increase is < 30% compared to v1.1.0
+- [ ] IV3: NPM package publishes successfully with updated types
+
+## Story Points: 3
+## Epic: Epic 1 - New Diagram Types
+## Priority: Critical
+## Sprint: Sprint 1
+
+## Dependencies
+Blocked by: STORY-1.6
+
+## Reference
+- PRD: docs/prd.md
+- Architecture: docs/architecture.md (Section 11)","epic-1-diagram-types,story,sprint-1,critical,testing,documentation","Sprint 1 - Foundation",""
+"STORY-2.1: Insert Menu Core Component and Navigation","## User Story
+As a playground user, I want a prominent Insert menu in the toolbar, so that I can easily discover and access diagram creation features.
+
+## Acceptance Criteria
+- [ ] InsertMenu.tsx component with dropdown/modal interface
+- [ ] Menu displays 5 submenu options: AI Diagram, Diagram as Code, Diagram Catalog, Shape, Icon
+- [ ] Each submenu option has descriptive text and icon
+- [ ] Menu accessible via toolbar button and keyboard shortcut (Ctrl/Cmd+I)
+- [ ] Menu state persists during session (remembers last opened submenu)
+- [ ] Responsive design works on desktop (1920px) and tablet (768px) viewports
+
+## Integration Verification
+- [ ] IV1: Existing playground controls (zoom, pan, export) remain functional
+- [ ] IV2: Insert menu does not obstruct Excalidraw canvas
+- [ ] IV3: Menu animations perform smoothly (60fps) without layout thrashing
+
+## Story Points: 5
+## Epic: Epic 2 - Insert Menu UI
+## Priority: Critical
+## Sprint: Sprint 2
+
+## Reference
+- PRD: docs/prd.md (FR27, FR28)
+- Architecture: docs/architecture.md (Section 5.1.1)","epic-2-insert-menu,story,sprint-2,critical,frontend","Sprint 2 - UI Framework",""
+"STORY-2.2: Diagram as Code Submenu with Syntax Templates","## User Story
+As a user new to Mermaid syntax, I want a Diagram as Code submenu with categorized diagram types and syntax examples, so that I can quickly start creating diagrams without memorizing syntax.
+
+## Acceptance Criteria
+- [ ] DiagramAsCodeMenu.tsx lists: Flow Chart, Cloud Architecture, BPMN, Entity Relationship, Sequence, Image-to-diagram
+- [ ] Each diagram type displays brief description and 'Create' button
+- [ ] Clicking 'Create' inserts syntax template into code editor with placeholder comments
+- [ ] Templates include helpful comments explaining syntax
+- [ ] Image-to-diagram option shows 'Coming Soon' badge
+- [ ] Submenu includes link to Mermaid.js documentation for each diagram type
+
+## Integration Verification
+- [ ] IV1: Inserting template does not overwrite existing code (confirmation prompt)
+- [ ] IV2: Template syntax is valid and renders immediately
+- [ ] IV3: Code editor cursor positions at first placeholder after insertion
+
+## Story Points: 5
+## Epic: Epic 2 - Insert Menu UI
+## Priority: High
+## Sprint: Sprint 2
+
+## Dependencies
+Blocked by: STORY-2.1
+
+## Reference
+- PRD: docs/prd.md (FR11, FR12)","epic-2-insert-menu,story,sprint-2,high,frontend","Sprint 2 - UI Framework",""
+"STORY-2.3: Shape Library Submenu","## User Story
+As a user creating custom diagrams, I want a Shape submenu showing available Mermaid node shapes with visual previews, so that I can see shape options and insert syntax easily.
+
+## Acceptance Criteria
+- [ ] ShapeLibrary.tsx displays 11 shapes: Rectangle, Ellipse, Diamond, Triangle, Oval, Parallelogram, Trapezoid, Cylinder, Document, Hexagon, Star
+- [ ] Each shape shown as visual preview (SVG) with syntax example below
+- [ ] Clicking a shape copies Mermaid syntax to clipboard with confirmation toast
+- [ ] Shapes organized by category: Basic, Flowchart, Special
+- [ ] Hover state shows shape name and use case
+- [ ] Responsive grid layout (3-4 columns desktop, 2 tablet)
+
+## Integration Verification
+- [ ] IV1: Copied syntax is valid Mermaid flowchart node syntax
+- [ ] IV2: SVG previews render correctly in all supported browsers
+- [ ] IV3: Shape library loads instantly (no async data fetching needed)
+
+## Story Points: 3
+## Epic: Epic 2 - Insert Menu UI
+## Priority: Medium
+## Sprint: Sprint 2
+
+## Dependencies
+Blocked by: STORY-2.1
+
+## Reference
+- PRD: docs/prd.md (FR18, FR19)","epic-2-insert-menu,story,sprint-2,medium,frontend","Sprint 2 - UI Framework",""
+"STORY-2.4: UI State Management and Persistence","## User Story
+As a playground user, I want my Insert menu preferences and recent selections to persist across sessions, so that my workflow is efficient on repeat visits.
+
+## Acceptance Criteria
+- [ ] Implement React Context or Zustand store for Insert menu state
+- [ ] Store user preferences in localStorage: last opened submenu, recently used templates, AI provider selection
+- [ ] Persist Insert menu open/closed state during single session
+- [ ] Clear state on browser cache clear
+- [ ] Graceful fallback if localStorage unavailable (Safari private mode)
+- [ ] State management documented in code comments
+
+## Integration Verification
+- [ ] IV1: Existing playground localStorage data (Excalidraw scene) remains unaffected
+- [ ] IV2: State updates do not cause unnecessary re-renders (React DevTools profiling)
+- [ ] IV3: localStorage quota limits are respected (< 1MB total usage)
+
+## Story Points: 3
+## Epic: Epic 2 - Insert Menu UI
+## Priority: High
+## Sprint: Sprint 2
+
+## Dependencies
+Blocked by: STORY-2.1
+
+## Reference
+- PRD: docs/prd.md
+- Architecture: docs/architecture.md (Section 5.1.1)","epic-2-insert-menu,story,sprint-2,high,frontend","Sprint 2 - UI Framework",""
+"STORY-2.5: Accessibility and Keyboard Navigation","## User Story
+As a user relying on keyboard navigation or assistive technologies, I want full keyboard access to Insert menu and screen reader support, so that I can create diagrams without a mouse.
+
+## Acceptance Criteria
+- [ ] All Insert menu options accessible via Tab navigation
+- [ ] Arrow keys navigate between submenu items
+- [ ] Enter/Space activates menu items
+- [ ] Escape key closes Insert menu
+- [ ] ARIA labels describe all interactive elements
+- [ ] Focus trap within modal when Insert menu is open
+- [ ] Screen reader announces submenu changes and actions
+
+## Integration Verification
+- [ ] IV1: Keyboard navigation does not conflict with Excalidraw shortcuts
+- [ ] IV2: Focus management works across all browser/assistive tech (NVDA, JAWS, VoiceOver)
+- [ ] IV3: Tab order follows logical visual hierarchy
+
+## Story Points: 3
+## Epic: Epic 2 - Insert Menu UI
+## Priority: High
+## Sprint: Sprint 2
+
+## Reference
+- PRD: docs/prd.md (NFR9)
+- WCAG 2.1 Level AA compliance required","epic-2-insert-menu,story,sprint-2,high,frontend,accessibility","Sprint 2 - UI Framework",""
+"STORY-5.1: Straight Line Rendering Mode","## User Story
+As a user creating professional diagrams, I want diagrams to render with straight, clean lines instead of hand-drawn style, so that my diagrams have a polished, corporate-ready appearance.
+
+## Acceptance Criteria
+- [ ] Create applyStylePreferences() utility that sets strokeSharpness: sharp, roughness: 0
+- [ ] Apply straight line style to all generated elements by default
+- [ ] Add toggle in playground settings: Line Style dropdown (Hand-drawn / Straight)
+- [ ] Style preference persists in localStorage
+- [ ] Update graphToExcalidraw() converter to respect style setting
+- [ ] All diagram types render with consistent style
+
+## Integration Verification
+- [ ] IV1: Existing diagrams created in hand-drawn style are not automatically converted
+- [ ] IV2: Toggling style triggers re-render without data loss
+- [ ] IV3: Excalidraw export (PNG, SVG) respects selected style
+
+## Story Points: 5
+## Epic: Epic 5 - Visual Style
+## Priority: High
+## Sprint: Sprint 1
+
+## Reference
+- PRD: docs/prd.md (FR24, FR26)
+- Architecture: docs/architecture.md (Section 5.1)","epic-5-visual-style,story,sprint-1,high,frontend","Sprint 1 - Foundation",""
+"STORY-5.2: Canva Sans Font Integration","## User Story
+As a user seeking modern typography, I want diagram text to use Canva Sans or similar clean sans-serif font, so that diagrams have contemporary, readable typography.
+
+## Acceptance Criteria
+- [ ] Integrate Canva Sans font via Google Fonts or CDN (if available)
+- [ ] Fallback font stack: 'Canva Sans', 'Inter', 'Helvetica Neue', 'Arial', sans-serif
+- [ ] Update Excalidraw element fontFamily property to use new font
+- [ ] Add font selector in playground settings (Canva Sans / Inter / Virgil)
+- [ ] Font preference persists in localStorage
+- [ ] License compliance check for Canva Sans
+- [ ] Font loads asynchronously without blocking diagram rendering
+
+## Integration Verification
+- [ ] IV1: Font changes apply to all text elements (node labels, edge labels, standalone text)
+- [ ] IV2: Font fallback works if CDN is unavailable (offline support)
+- [ ] IV3: Text sizing remains consistent across fonts (no layout shifts)
+
+## Story Points: 5
+## Epic: Epic 5 - Visual Style
+## Priority: High
+## Sprint: Sprint 1
+
+## Reference
+- PRD: docs/prd.md (FR25, FR26)","epic-5-visual-style,story,sprint-1,high,frontend","Sprint 1 - Foundation",""
+"STORY-5.3: Style Preferences UI and Defaults","## User Story
+As a playground administrator, I want clear UI for style preferences with sensible defaults, so that users understand style options and can customize easily.
+
+## Acceptance Criteria
+- [ ] Create 'Appearance' section in playground settings panel
+- [ ] Settings include: Line Style (Hand-drawn / Straight), Font (Canva Sans / Inter / Virgil), Font Size (Small / Medium / Large)
+- [ ] Live preview of style changes before applying
+- [ ] 'Reset to Defaults' button
+- [ ] Settings changes trigger immediate re-render of current diagram
+- [ ] Help tooltips explain each setting
+
+## Integration Verification
+- [ ] IV1: Settings panel integrates with existing playground preferences
+- [ ] IV2: Style changes do not affect Excalidraw library state outside playground
+- [ ] IV3: Settings accessible via keyboard (Tab, Enter, Space navigation)
+
+## Story Points: 3
+## Epic: Epic 5 - Visual Style
+## Priority: Medium
+## Sprint: Sprint 1
+
+## Dependencies
+Blocked by: STORY-5.1, STORY-5.2
+
+## Reference
+- PRD: docs/prd.md (FR26)","epic-5-visual-style,story,sprint-1,medium,frontend","Sprint 1 - Foundation",""
