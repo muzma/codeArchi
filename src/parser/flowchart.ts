@@ -239,11 +239,8 @@ export const parseMermaidFlowChartDiagram = (
   diagram: Diagram,
   containerEl: Element
 ): Flowchart => {
-  // This does some cleanup and initialization making sure
-  // diagram is parsed correctly. Useful when multiple diagrams are
-  // parsed together one after another, eg in playground
-  // https://github.com/mermaid-js/mermaid/blob/e561cbd3be2a93b8bedfa4839484966faad92ccf/packages/mermaid/src/Diagram.ts#L43
-  diagram.parse();
+  // Note: In Mermaid 11.x, the diagram.parse() method was deprecated/removed
+  // The diagram is already parsed when returned from mermaidAPI.getDiagramFromText()
 
   // Get mermaid parsed data from parser shared variable `yy`
   //@ts-ignore

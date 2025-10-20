@@ -6,10 +6,12 @@ import { SequenceToExcalidrawSkeletonConvertor } from "./converter/types/sequenc
 import { Sequence } from "./parser/sequence.js";
 import { Flowchart } from "./parser/flowchart.js";
 import { Class } from "./parser/class.js";
+import { Architecture } from "./parser/architecture.js";
 import { classToExcalidrawSkeletonConvertor } from "./converter/types/class.js";
+import { ArchitectureToExcalidrawSkeletonConverter } from "./converter/types/architecture.js";
 
 export const graphToExcalidraw = (
-  graph: Flowchart | GraphImage | Sequence | Class,
+  graph: Flowchart | GraphImage | Sequence | Class | Architecture,
   options: ExcalidrawConfig = {}
 ): MermaidToExcalidrawResult => {
   switch (graph.type) {
@@ -29,11 +31,15 @@ export const graphToExcalidraw = (
       return classToExcalidrawSkeletonConvertor.convert(graph, options);
     }
 
+    case "architecture": {
+      return ArchitectureToExcalidrawSkeletonConverter.convert(graph, options);
+    }
+
     default: {
       throw new Error(
         `graphToExcalidraw: unknown graph type "${
           (graph as any).type
-        }, only flowcharts are supported!"`
+        }, only flowcharts, sequences, classes, and architecture diagrams are supported!"`
       );
     }
   }

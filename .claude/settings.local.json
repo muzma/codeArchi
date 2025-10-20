@@ -4,7 +4,9 @@
       "Bash(gh project item-list:*)",
       "Bash(gh issue create:*)",
       "Bash(gh issue list:*)",
-      "Bash(gh issue edit:*)"
+      "Bash(gh issue edit:*)",
+      "Bash(npm test:*)",
+      "Bash(npm run build:*)"
     ],
     "deny": [],
     "ask": []

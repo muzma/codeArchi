@@ -467,7 +467,8 @@ export const parseMermaidSequenceDiagram = (
   diagram: Diagram,
   containerEl: Element
 ): Sequence => {
-  diagram.parse();
+  // Note: In Mermaid 11.x, the diagram.parse() method was deprecated/removed
+  // The diagram is already parsed when returned from mermaidAPI.getDiagramFromText()
 
   // Get mermaid parsed data from parser shared variable `yy`
   //@ts-ignore

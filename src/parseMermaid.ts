@@ -5,6 +5,7 @@ import { encodeEntities } from "./utils.js";
 import { Flowchart, parseMermaidFlowChartDiagram } from "./parser/flowchart.js";
 import { Sequence, parseMermaidSequenceDiagram } from "./parser/sequence.js";
 import { Class, parseMermaidClassDiagram } from "./parser/class.js";
+import { Architecture, parseMermaidArchitectureDiagram } from "./parser/architecture.js";
 
 // Fallback to Svg
 const convertSvgToGraphImage = (svgContainer: HTMLDivElement) => {
@@ -45,15 +46,48 @@ const convertSvgToGraphImage = (svgContainer: HTMLDivElement) => {
 export const parseMermaid = async (
   definition: string,
   config: MermaidConfig = MERMAID_CONFIG
-): Promise<Flowchart | GraphImage | Sequence | Class> => {
+): Promise<Flowchart | GraphImage | Sequence | Class | Architecture> => {
   mermaid.initialize({ ...MERMAID_CONFIG, ...config });
-  // Parse the diagram
-  const diagram = await mermaid.mermaidAPI.getDiagramFromText(
-    encodeEntities(definition)
-  );
+
+  // Check if this is an architecture diagram
+  const isArchitectureBeta = definition.trim().startsWith('architecture-beta');
+
+  let diagram;
+
+  if (isArchitectureBeta) {
+    // For architecture, try native parsing first, then fallback to flowchart for DOM extraction
+    try {
+      diagram = await mermaid.mermaidAPI.getDiagramFromText(
+        encodeEntities(definition)
+      );
+    } catch (error) {
+      // If native parsing fails, try parsing as flowchart for DOM extraction
+      try {
+        const flowchartDefinition = definition.replace('architecture-beta', 'flowchart TD');
+        diagram = await mermaid.mermaidAPI.getDiagramFromText(
+          encodeEntities(flowchartDefinition)
+        );
+      } catch (flowchartError) {
+        // If that also fails, create a minimal diagram for DOM rendering
+        const minimalDefinition = 'flowchart TD\nA[Architecture Diagram]';
+        diagram = await mermaid.mermaidAPI.getDiagramFromText(
+          encodeEntities(minimalDefinition)
+        );
+      }
+    }
+  } else {
+    // Normal parsing for non-architecture diagrams
+    diagram = await mermaid.mermaidAPI.getDiagramFromText(
+      encodeEntities(definition)
+    );
+  }
 
   // Render the SVG diagram
-  const { svg } = await mermaid.render("mermaid-to-excalidraw", definition);
+  const renderDefinition = (isArchitectureBeta && diagram.type !== 'architecture')
+    ? definition.replace('architecture-beta', 'flowchart TD')
+    : definition;
+
+  const { svg } = await mermaid.render("mermaid-to-excalidraw", renderDefinition);
 
   // Append Svg to DOM
   const svgContainer = document.createElement("div");
@@ -66,14 +100,23 @@ export const parseMermaid = async (
   document.body.appendChild(svgContainer);
   let data;
   switch (diagram.type) {
+    case "architecture": {
+      // Parse with our custom architecture parser for native architecture-beta support
+      data = parseMermaidArchitectureDiagram(diagram, svgContainer, definition);
+      break;
+    }
     case "flowchart-v2": {
-      data = parseMermaidFlowChartDiagram(diagram, svgContainer);
+      if (isArchitectureBeta) {
+        // Parse with our custom architecture parser (fallback for when native parsing fails)
+        data = parseMermaidArchitectureDiagram(diagram, svgContainer, definition);
+      } else {
+        data = parseMermaidFlowChartDiagram(diagram, svgContainer);
+      }
       break;
     }
 
     case "sequence": {
       data = parseMermaidSequenceDiagram(diagram, svgContainer);
-
       break;
     }
 

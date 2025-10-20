@@ -95,7 +95,7 @@ export const transformToExcalidrawArrowSkeleton = (arrow: Arrow) => {
     points: arrow.points || [
       [0, 0],
       [arrow.endX - arrow.startX, arrow.endY - arrow.startY],
-    ],
+    ] as any,
     width: arrow.endX - arrow.startX,
     height: arrow.endY - arrow.startY,
     strokeStyle: arrow?.strokeStyle || "solid",

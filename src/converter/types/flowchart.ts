@@ -198,7 +198,7 @@ export const FlowchartToExcalidrawSkeletonConverter = new GraphConverter({
       const points = reflectionPoints.map((point) => [
         point.x - reflectionPoints[0].x,
         point.y - reflectionPoints[0].y,
-      ]);
+      ] as [number, number]);
 
       // Get supported arrow type
       const arrowType = computeExcalidrawArrowType(edge.type);
@@ -231,10 +231,10 @@ export const FlowchartToExcalidrawSkeletonConverter = new GraphConverter({
         return;
       }
 
-      containerElement.start = {
+      (containerElement as any).start = {
         id: startVertex.id || "",
       };
-      containerElement.end = {
+      (containerElement as any).end = {
         id: endVertex.id || "",
       };
 

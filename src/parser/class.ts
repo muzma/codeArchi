@@ -416,7 +416,8 @@ export const parseMermaidClassDiagram = (
   diagram: Diagram,
   containerEl: Element
 ): Class => {
-  diagram.parse();
+  // Note: In Mermaid 11.x, the diagram.parse() method was deprecated/removed
+  // The diagram is already parsed when returned from mermaidAPI.getDiagramFromText()
   //@ts-ignore
   const mermaidParser = diagram.parser.yy;
   const direction = mermaidParser.getDirection();
