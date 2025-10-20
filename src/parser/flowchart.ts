@@ -255,12 +255,18 @@ export const parseMermaidFlowChartDiagram = (
   });
 
   // Track the count of edges based on the edge id
+  console.log('[PARSER] Parsing edges from Mermaid diagram...');
   const edgeCountMap = new Map<string, number>();
-  const edges = mermaidParser
-    .getEdges()
+  const rawEdges = mermaidParser.getEdges();
+  console.log(`[PARSER] Found ${rawEdges.length} raw edges from mermaid parser`);
+
+  const edges = rawEdges
     .filter((edge: any) => {
       // Sometimes mermaid parser returns edges which are not present in the DOM hence this is a safety check to only consider edges present in the DOM, issue - https://github.com/mermaid-js/mermaid/issues/5516
-      return containerEl.querySelector(`[id*="L-${edge.start}-${edge.end}"]`);
+      const selector = `[id*="L-${edge.start}-${edge.end}"]`;
+      const found = containerEl.querySelector(selector);
+      console.log(`[PARSER] Edge ${edge.start} --> ${edge.end}: DOM element ${found ? 'found' : 'NOT FOUND'} (selector: ${selector})`);
+      return found;
     })
     .map((data: any) => {
       const edgeId = `${data.start}-${data.end}`;
@@ -268,12 +274,23 @@ export const parseMermaidFlowChartDiagram = (
       const count = edgeCountMap.get(edgeId) || 0;
       edgeCountMap.set(edgeId, count + 1);
 
-      return parseEdge(data, count, containerEl);
+      const parsedEdge = parseEdge(data, count, containerEl);
+      console.log(`[PARSER] ✓ Parsed edge: ${parsedEdge.start} --> ${parsedEdge.end}`);
+      return parsedEdge;
     });
 
+  console.log(`[PARSER] Total edges parsed: ${edges.length}`);
+
+  console.log('[PARSER] Parsing subgraphs from Mermaid diagram...');
   const subGraphs = mermaidParser
     .getSubGraphs()
-    .map((data: any) => parseSubGraph(data, containerEl));
+    .map((data: any) => {
+      const parsed = parseSubGraph(data, containerEl);
+      console.log(`[PARSER] ✓ Parsed subgraph: id="${parsed.id}", nodes=[${parsed.nodeIds.join(', ')}]`);
+      return parsed;
+    });
+
+  console.log(`[PARSER] Total subgraphs parsed: ${subGraphs.length}`);
 
   return {
     type: "flowchart",

@@ -77,11 +77,29 @@ const computeGroupIds = (
 
 export const FlowchartToExcalidrawSkeletonConverter = new GraphConverter({
   converter: (graph: Flowchart, options) => {
+    console.log('='.repeat(80));
+    console.log('[FLOWCHART CONVERTER] Starting conversion...');
+    console.log(`[FLOWCHART CONVERTER] SubGraphs: ${graph.subGraphs.length}`);
+    console.log(`[FLOWCHART CONVERTER] Vertices: ${Object.keys(graph.vertices).length}`);
+    console.log(`[FLOWCHART CONVERTER] Edges: ${graph.edges.length}`);
+
+    // Log subgraph details
+    graph.subGraphs.forEach(sg => {
+      console.log(`[FLOWCHART CONVERTER] SubGraph "${sg.id}": nodes=[${sg.nodeIds.join(', ')}]`);
+    });
+
+    // Log edge details
+    graph.edges.forEach(edge => {
+      console.log(`[FLOWCHART CONVERTER] Edge: ${edge.start} --> ${edge.end} (type: ${edge.type})`);
+    });
+    console.log('='.repeat(80));
+
     const elements: ExcalidrawElementSkeleton[] = [];
     const fontSize = options.fontSize;
     const { getGroupIds, getParentId } = computeGroupIds(graph);
 
     // SubGraphs
+    console.log('[SUBGRAPH PROCESSING] Processing subgraphs...');
     graph.subGraphs.reverse().forEach((subGraph) => {
       const groupIds = getGroupIds(subGraph.id);
 
@@ -101,14 +119,17 @@ export const FlowchartToExcalidrawSkeletonConverter = new GraphConverter({
         },
       };
 
+      console.log(`[SUBGRAPH PROCESSING] ✓ Added subgraph element: id="${subGraph.id}", type="${containerElement.type}"`);
       elements.push(containerElement);
     });
 
     // Vertices
+    console.log('[VERTEX PROCESSING] Processing vertices...');
     Object.values(graph.vertices).forEach((vertex) => {
       if (!vertex) {
         return;
       }
+      console.log(`[VERTEX PROCESSING] Processing vertex: id="${vertex.id}", type="${vertex.type}"`);
       const groupIds = getGroupIds(vertex.id);
 
       // Compute custom style
@@ -179,16 +200,22 @@ export const FlowchartToExcalidrawSkeletonConverter = new GraphConverter({
         }
       }
 
+      console.log(`[VERTEX PROCESSING] ✓ Added vertex element: id="${vertex.id}", type="${containerElement.type}"`);
       elements.push(containerElement);
     });
 
     // Edges
     graph.edges.forEach((edge) => {
+      console.log(`[EDGE PROCESSING] Processing edge: ${edge.start} --> ${edge.end}`);
+
       let groupIds: string[] = [];
       const startParentId = getParentId(edge.start);
       const endParentId = getParentId(edge.end);
+      console.log(`[EDGE PROCESSING] Start parent: ${startParentId}, End parent: ${endParentId}`);
+
       if (startParentId && startParentId === endParentId) {
         groupIds = getGroupIds(startParentId);
+        console.log(`[EDGE PROCESSING] Same parent - groupIds: ${groupIds.join(', ')}`);
       }
 
       // Get arrow position data
@@ -225,12 +252,22 @@ export const FlowchartToExcalidrawSkeletonConverter = new GraphConverter({
       };
 
       // Bind start and end vertex to arrow
+      console.log(`[EDGE PROCESSING] Looking for start element with id: ${edge.start}`);
       const startVertex = elements.find((e) => e.id === edge.start);
+      console.log(`[EDGE PROCESSING] Start element found: ${!!startVertex}, type: ${startVertex?.type}`);
+
+      console.log(`[EDGE PROCESSING] Looking for end element with id: ${edge.end}`);
       const endVertex = elements.find((e) => e.id === edge.end);
+      console.log(`[EDGE PROCESSING] End element found: ${!!endVertex}, type: ${endVertex?.type}`);
+
       if (!startVertex || !endVertex) {
+        console.warn(`[EDGE PROCESSING] ⚠️  EDGE SKIPPED: ${edge.start} --> ${edge.end}`);
+        console.warn(`[EDGE PROCESSING] Reason: startVertex=${!!startVertex}, endVertex=${!!endVertex}`);
+        console.warn(`[EDGE PROCESSING] Available element IDs: ${elements.map(e => e.id).join(', ')}`);
         return;
       }
 
+      console.log(`[EDGE PROCESSING] ✓ Edge binding successful: ${edge.start} --> ${edge.end}`);
       containerElement.start = {
         id: startVertex.id || "",
       };
