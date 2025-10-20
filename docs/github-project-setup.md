@@ -1,20 +1,92 @@
-# GitHub Projects Board Setup - mermaid-to-excalidraw v2.0
+# GitHub Project Integration: codeArchi v2.0 Enhancement
 
-This guide provides complete instructions for setting up a GitHub Projects board to manage the v2.0 enhancement.
+## Connection Status: ✅ CONNECTED
+
+The **codeArchi v2.0 Enhancement** project is successfully connected and actively tracking development progress.
+
+### Project Details
+- **Repository**: `muzma/codeArchi`
+- **Project**: [codeArchi v2.0 Enhancement](https://github.com/users/muzma/projects/10)
+- **Visibility**: Private
+- **Project ID**: 10
+- **Status**: Active tracking
 
 ---
 
-## Quick Start
+## Current Project Status
 
-1. Go to your GitHub repository: `https://github.com/excalidraw/mermaid-to-excalidraw`
-2. Click **Projects** tab → **New project**
-3. Choose **Table** view
-4. Name: `mermaid-to-excalidraw v2.0 Enhancement`
-5. Follow the configuration steps below
+### Tracked Stories (9 total)
+1. **STORY-1.1**: Architecture Diagram Parser and Converter (#390) - In Progress
+2. **STORY-1.2**: GitGraph Diagram Parser and Converter (#391) - Ready
+3. **STORY-1.3**: Entity Relationship Diagram (ERD) Parser and Converter (#392) - Ready
+4. **STORY-1.4**: ZenUML Diagram Parser and Converter (#393) - Ready
+5. **STORY-1.5**: Packet Diagram Parser and Converter (#394) - Ready
+6. **STORY-1.6**: Diagram Type Detection and Routing Enhancement (#395) - Ready
+7. **STORY-1.7**: Comprehensive Regression Testing and Documentation (#396) - Ready
+8. **STORY-2.1**: Insert Menu Core Component and Navigation (#397) - Ready
+9. **EPIC-1 Completion and Integration - Brownfield Enhancement** (#398) - Ready
+
+### Epic Structure
+- **EPIC-1**: New Mermaid Diagram Type Support (Stories 1.1-1.7) ✅ Stories Created
+- **EPIC-2**: Insert Menu & UI Framework (Story 2.1 + additional stories) 📋 In Progress
+- **EPIC-3**: AI-Powered Diagram Generation (Planned)
+- **EPIC-4**: Template Catalog System (Planned)
+- **EPIC-5**: Visual Style Enhancements (Planned)
+
+### Recent Activity
+- ✅ All EPIC-1 story cards created with detailed technical specifications
+- ✅ GitHub project connection established and verified
+- ✅ EPIC-1 completion refinement epic created (#398)
+- ✅ Label system and workflow configured
 
 ---
 
-## Project Board Configuration
+## Integration Commands & Workflow
+
+### Essential Commands for Project Management
+
+```bash
+# View project status and items
+gh project view 10 --owner muzma
+gh project item-list 10 --owner muzma --limit 20
+
+# View specific story details
+gh issue view 390 --repo muzma/codeArchi  # STORY-1.1
+gh issue view 398 --repo muzma/codeArchi  # EPIC-1 Completion
+
+# Create new story issue from local story card
+gh issue create --title "STORY-X.Y: Story Title" \
+  --body-file docs/stories/STORY-X.Y-description.md \
+  --repo muzma/codeArchi \
+  --label "epic-1-diagram-types,story,sprint-1"
+
+# Add issue to project
+gh project item-add 10 --owner muzma --url https://github.com/muzma/codeArchi/issues/XXX
+
+# Update story status
+gh issue edit XXX --add-label "in-progress"
+gh issue edit XXX --remove-label "ready"
+
+# List available labels
+gh label list --repo muzma/codeArchi
+
+# Check project connectivity
+gh project view 10 --owner muzma
+```
+
+### Story Creation Workflow
+
+1. **Create detailed story card** in `docs/stories/` using established template
+2. **Create GitHub issue** from story card using CLI or UI
+3. **Add to project** using project ID (10) and issue URL
+4. **Set appropriate labels**: epic-X, story, sprint-X, priority
+5. **Assign milestone** and **story points** in project fields
+
+---
+
+## Project Board Configuration (Historical Reference)
+
+*Note: The "codeArchi v2.0 Enhancement" project is already set up. The following is reference for understanding the configuration.*
 
 ### Board Settings
 
@@ -29,7 +101,7 @@ Timeline: 16 weeks (4 sprints)
 Total: 25 stories, 115 story points
 ```
 
-**Visibility**: Public
+**Visibility**: Private
 **Template**: Start from scratch (Table view)
 
 ---
@@ -633,10 +705,51 @@ gh issue edit 123 --add-label "in-progress"
 gh issue close 123 --comment "Completed in PR #456"
 
 # View project
-gh project view 1 --owner excalidraw
+gh project view 10 --owner muzma
 
 # Export project items
-gh project item-list 1 --owner excalidraw --format json
+gh project item-list 10 --owner muzma --format json
+```
+
+---
+
+## Sync Status and Next Steps
+
+### ✅ Completed Integration Tasks
+- [x] GitHub project connection established and verified
+- [x] All EPIC-1 stories created in GitHub project (#390-#397)
+- [x] EPIC-1 completion refinement epic created (#398)
+- [x] Label system and workflow configured
+- [x] Command line integration documented
+- [x] Local story cards created for all EPIC-1 stories (1.1-1.7)
+- [x] Local story cards created for EPIC-2 stories (2.1-2.5)
+
+### 🔄 Ongoing Tasks
+- [ ] Status synchronization between local files and GitHub issues
+- [ ] Create GitHub issues for remaining stories (STORY-2.2-2.5)
+- [ ] Set up milestones for sprint planning
+- [ ] Configure automation for project updates
+
+### 📋 Immediate Action Items
+1. **Create GitHub issues** for STORY-2.2-2.5 using local story cards
+2. **Add new issues** to GitHub project
+3. **Update project status** to reflect current progress
+4. **Begin development** on prioritized stories
+
+### 🔧 Quick Commands to Get Started
+
+```bash
+# Create remaining EPIC-2 issues
+gh issue create --title "STORY-2.2: Diagram as Code Submenu" --body-file docs/stories/STORY-2.2-diagram-as-code-submenu.md --repo muzma/codeArchi --label "epic-2-insert-menu,story,sprint-2"
+
+gh issue create --title "STORY-2.3: Shape Library Submenu" --body-file docs/stories/STORY-2.3-shape-library-submenu.md --repo muzma/codeArchi --label "epic-2-insert-menu,story,sprint-2"
+
+gh issue create --title "STORY-2.4: UI State Management and Persistence" --body-file docs/stories/STORY-2.4-ui-state-management-persistence.md --repo muzma/codeArchi --label "epic-2-insert-menu,story,sprint-2"
+
+gh issue create --title "STORY-2.5: Accessibility and Keyboard Navigation" --body-file docs/stories/STORY-2.5-accessibility-keyboard-navigation.md --repo muzma/codeArchi --label "epic-2-insert-menu,story,sprint-2"
+
+# Add new issues to project (replace XXX with actual issue numbers)
+gh project item-add 10 --owner muzma --url https://github.com/muzma/codeArchi/issues/XXX
 ```
 
 ---
@@ -644,3 +757,4 @@ gh project item-list 1 --owner excalidraw --format json
 **Setup Time**: ~2 hours
 **Maintenance**: ~30 min/week (sprint planning, board grooming)
 **Benefits**: Clear visibility, automated workflows, progress tracking
+**Connection Status**: ✅ ACTIVE & FULLY CONNECTED
